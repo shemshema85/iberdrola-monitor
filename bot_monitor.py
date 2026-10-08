@@ -9,6 +9,7 @@ import random
 import signal
 import sqlite3
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 # Reap zombie child processes (Chromium headless_shell) automatically
 signal.signal(signal.SIGCHLD, signal.SIG_IGN)
@@ -371,7 +372,7 @@ class MonitorCargadores:
         status_emoji = STATUS_EMOJI
 
         mensaje = f"🔌 *ESTADO DE CARGADORES*\n"
-        mensaje += f"🕐 {datetime.now().strftime('%d/%m/%Y %H:%M:%S')}\n\n"
+        mensaje += f"🕐 {datetime.now(ZoneInfo("Europe/Madrid")).strftime('%d/%m/%Y %H:%M:%S')}\n\n"
 
         # Agrupar conectores por cargador (cuprName)
         cargadores = {}
