@@ -168,6 +168,7 @@ class IberdrolaAPI:
         
         try:
             response = requests.post(url, headers=headers, json=payload, timeout=10)
+            if response.status_code == 500: print(f"🔍 Diagnóstico Iberdrola HTTP 500 | Content-Type: {response.headers.get('Content-Type', 'desconocido')} | Respuesta: {response.text[:300] if 'json' not in response.headers.get('Content-Type', '').lower() else '[JSON omitido]'}")
             response.raise_for_status()
             return response.json()
         except requests.exceptions.RequestException as e:
